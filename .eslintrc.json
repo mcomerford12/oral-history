@@ -1,0 +1,23 @@
+{
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "rules": {
+    // Enforce consistent use of Hawaiian characters in string literals
+    // (enforced via code review rather than lint for now)
+
+    // Require accessible media elements
+    "jsx-a11y/media-has-caption": "warn",
+
+    // Prefer named exports for components (easier to find in editor)
+    "import/no-default-export": "off",
+
+    // TypeScript strictness
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "@typescript-eslint/consistent-type-imports": [
+      "error",
+      { "prefer": "type-imports", "fixStyle": "inline-type-imports" }
+    ]
+  }
+}

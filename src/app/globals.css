@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base — Hawaiian language character support
+   Ensures ʻokina (ʻ) and kahakō (macron vowels) render correctly across
+   all browsers with system font stack fallbacks.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+      "Noto Color Emoji";
+  }
+
+  html {
+    /* Improve sub-pixel rendering for Hawaiian diacritics */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Component layer — reusable design tokens
+--------------------------------------------------------------------------- */
+@layer components {
+  /* Focus ring — accessible, brand-consistent */
+  .focus-ring {
+    @apply outline-none ring-2 ring-kai-500 ring-offset-2;
+  }
+
+  /* Skip-to-main link for keyboard users */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4
+           focus:z-50 focus:rounded focus:bg-kai-600 focus:px-4 focus:py-2
+           focus:text-white focus:shadow-lg;
+  }
+
+  /* Card surface */
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white p-6 shadow-sm;
+  }
+
+  /* Access level badge */
+  .badge-akea {
+    @apply inline-flex items-center rounded-full bg-aina-100 px-2.5 py-0.5
+           text-xs font-medium text-aina-800;
+  }
+  .badge-kaiaulu {
+    @apply inline-flex items-center rounded-full bg-kai-100 px-2.5 py-0.5
+           text-xs font-medium text-kai-800;
+  }
+  .badge-ohana {
+    @apply inline-flex items-center rounded-full bg-poni-100 px-2.5 py-0.5
+           text-xs font-medium text-poni-800;
+  }
+  .badge-kapu {
+    @apply inline-flex items-center rounded-full bg-lehua-100 px-2.5 py-0.5
+           text-xs font-medium text-lehua-800;
+  }
+}
